@@ -9,7 +9,6 @@ import {
 import { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
-import rehypePrettyCode from "rehype-pretty-code";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -123,20 +122,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <MDXRemote
           source={content}
           components={mdxComponents}
-          options={{
-            mdxOptions: {
-              remarkPlugins: [],
-              rehypePlugins: [
-                [
-                  rehypePrettyCode,
-                  {
-                    theme: "github-dark",
-                    keepBackground: false,
-                  },
-                ],
-              ],
-            },
-          }}
         />
       </article>
 
