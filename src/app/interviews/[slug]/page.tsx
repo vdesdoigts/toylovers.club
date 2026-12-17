@@ -122,6 +122,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <MDXRemote
           source={content}
           components={mdxComponents}
+          options={{ blockJS: false }}
         />
       </article>
 

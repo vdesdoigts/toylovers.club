@@ -33,6 +33,7 @@ export default function Home() {
         <MDXRemote
           source={firstArticle.content}
           components={mdxComponents}
+          options={{ blockJS: false }}
         />
       </article>
     </>
