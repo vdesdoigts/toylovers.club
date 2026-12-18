@@ -11,7 +11,7 @@ type InterviewListProps = {
   interviews: InterviewListItem[];
 };
 
-const eagerlyLoadedCount = 3;
+const priorityCount = 3;
 
 export function InterviewList({ interviews }: InterviewListProps) {
   return (
@@ -25,7 +25,8 @@ export function InterviewList({ interviews }: InterviewListProps) {
                 alt={cover.alt}
                 width={cover.width}
                 height={cover.height}
-                loading={index < eagerlyLoadedCount ? "eager" : "lazy"}
+                loading={index < priorityCount ? "eager" : "lazy"}
+                fetchPriority={index < priorityCount ? "high" : "auto"}
                 decoding="async"
                 className="w-full aspect-[3/2] object-cover"
               />
