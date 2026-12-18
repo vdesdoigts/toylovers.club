@@ -3,7 +3,7 @@ import {
   type InterviewListItem,
 } from "@/components/organisms/interview-list/interview-list";
 import { getAllArticles } from "@/lib/mdx";
-import { getImageDimensions } from "@/lib/media";
+import { getImageDimensions } from "@/lib/image-dimensions";
 import { absoluteUrl, generateSEOMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 

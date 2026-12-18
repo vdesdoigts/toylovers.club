@@ -4,6 +4,7 @@ type ArticleMediasGridProps = {
     alt: string;
     width: number;
     height: number;
+    isPriority?: boolean;
   }[];
   copyright?: string;
   className?: string;
@@ -35,7 +36,8 @@ export function ArticleMediasGrid({
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
-                  loading="lazy"
+                  loading={image.isPriority ? "eager" : "lazy"}
+                  fetchPriority={image.isPriority ? "high" : "auto"}
                   decoding="async"
                   className="w-full h-full object-cover"
                 />

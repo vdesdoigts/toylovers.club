@@ -70,45 +70,6 @@ const sampleImages = [
   },
 ];
 
-const architectureImages = [
-  {
-    src: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400&h=300&fit=crop",
-    width: 400,
-    height: 300,
-    alt: "Modern architectural facade with geometric patterns",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop",
-    width: 400,
-    height: 300,
-    alt: "Urban building with innovative design elements",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=400&h=300&fit=crop",
-    width: 400,
-    height: 300,
-    alt: "Contemporary architecture with glass and steel",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=400&h=300&fit=crop",
-    width: 400,
-    height: 300,
-    alt: "Sustainable building design with green features",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=300&fit=crop",
-    width: 400,
-    height: 300,
-    alt: "Architectural details and craftsmanship",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=300&fit=crop",
-    width: 400,
-    height: 300,
-    alt: "Interior architectural elements and lighting",
-  },
-];
-
 // Basic usage
 export const Default: Story = {
   args: {

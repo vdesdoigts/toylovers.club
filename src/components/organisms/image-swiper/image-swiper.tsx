@@ -1,5 +1,6 @@
 "use client";
 
+import { isVideo } from "@/lib/media";
 import { useState } from "react";
 import type { Swiper as SwiperType } from "swiper";
 import { Keyboard, Navigation } from "swiper/modules";
@@ -153,7 +154,7 @@ export function ImageSwiper({
                 } px-2`}
                 style={{ opacity: index > slides.length - 1 ? 0 : 1 }}
               >
-                {slide.image.includes(".mp4") ? (
+                {isVideo(slide.image) ? (
                   <video
                     src={slide.image}
                     controls
