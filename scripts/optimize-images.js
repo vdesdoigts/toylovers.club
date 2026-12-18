@@ -124,7 +124,7 @@ class ImageOptimizer {
       const ext = path.extname(filePath).toLowerCase();
       const tempPath = filePath + ".tmp";
 
-      let sharpInstance = sharp(filePath);
+      let sharpInstance = sharp(filePath).autoOrient();
 
       // Get image metadata
       const metadata = await sharpInstance.metadata();

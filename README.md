@@ -42,7 +42,7 @@ Put the photographer's photos in `public/lovers/<slug>/`. JPEG around 1080 px wi
 npm run optimize-images
 ```
 
-The script goes through every photo in `public/lovers/`, replaces a file only when it gets at least 5 % smaller, and keeps the originals in `backup-images/`, which git ignores. Review the result with `git status` before committing.
+The script goes through every photo in `public/lovers/`, replaces a file only when it gets at least 5 % smaller, and copies the originals to `backup-images/`, which git ignores. Each run overwrites the previous backups. Review the result with `git status` before committing.
 
 Photos are referenced by their public path: `public/lovers/jane-doe/batman.jpg` is `/lovers/jane-doe/batman.jpg`.
 
@@ -72,7 +72,7 @@ covers:
 | `title` | The photographer's name. Shown in the navigation bar, on `/interviews` and in page titles. |
 | `instagram` | The account handle only: no `@`, no spaces, no URL. |
 | `description` | One or two sentences, used for search engines and link previews. |
-| `quote` | A quote from the interview. |
+| `quote` | A quote from the interview. Stored but not displayed anywhere yet. |
 | `publishedAt` | `YYYY-MM-DD`. Interviews are ordered by this date. |
 | `covers` | At least one photo. The first is the link preview image and the thumbnail on `/interviews`. |
 
@@ -133,7 +133,7 @@ Regular Markdown works here: paragraphs, **bold**, and [links](https://example.c
 | `ArticleHeader` | `title`, `description` (text or JSX) |
 | `ArticleBody` | Markdown or text as children. Leave a blank line after the opening tag and before the closing tag when using Markdown. |
 | `ArticleBlockquote` | `quote`, `author` |
-| `ArticleSwiper` | `slides`: list of `{ id, image, title, alt, description?, poster? }`; `copyright`. `image` can be a photo or an `.mp4`/`.webm` video, and `poster` is the still shown before a video plays. |
+| `ArticleSwiper` | `slides`: list of `{ id, image, title, alt, description?, poster? }`; `copyright`. `image` can be a photo or an `.mp4`/`.webm` video, and `poster` is the still shown before a video plays. Only `alt` is shown to readers (as alt text); `title` and `description` are not displayed. |
 | `ArticleImage` | `src`, `caption` (also used as alt text) |
 | `ArticleMediasGrid` | `images`: list of `{ src, alt }`, shown three per row; `copyright` |
 | `ArticleMediasShowcase` | `images`: list of `{ src, alt }`, shown side by side on a coloured band |
@@ -155,7 +155,8 @@ Open `/interviews/<slug>` and `/interviews`.
 
 ### Pitfalls
 
-- A wrong photo path inside the content fails the build with `Input file is missing` and the path. Wrong paths in `covers` after the first one are not checked.
+- A wrong photo path inside the content fails the build with `Input file is missing` and the path. Video paths, `poster` paths and `covers` after the first one are not checked: a typo there builds fine and shows a broken media.
+- In the text of an interview, a bare `{` or a `<` followed by a letter or digit (such as `<3`) is read as code and fails the build. Write `\{` and `\<` instead.
 - Inside component props, some JavaScript names are rejected for safety and fail the build: `process`, `module`, `global`, `require`, `fs`, `http`, `net` and similar. This applies to object keys too, so avoid `{ process: "..." }`.
 
 ## Deployment
