@@ -32,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 // Basic usage
 export const Default: Story = {
   args: {
-    src: "/video-demo.mp4",
+    src: "/lovers/valzuji/valzuji_0.mp4",
     caption:
       "A demonstration video showcasing the design process and key features.",
     className: "pb-15",
@@ -42,7 +42,7 @@ export const Default: Story = {
 // Long caption
 export const LongCaption: Story = {
   args: {
-    src: "/video-demo.mp4",
+    src: "/lovers/valzuji/valzuji_0.mp4",
     caption:
       "This comprehensive video walkthrough covers the entire development lifecycle, from initial planning and design iterations through implementation, testing, and deployment. We&rsquo;ll explore best practices for component architecture, state management, and performance optimization.",
   },
@@ -51,7 +51,7 @@ export const LongCaption: Story = {
 // No caption
 export const NoCaption: Story = {
   args: {
-    src: "/video-demo.mp4",
+    src: "/lovers/valzuji/valzuji_0.mp4",
     caption: "",
   },
   parameters: {

@@ -303,7 +303,7 @@ export const Interview: Story = {
         </p>
       </ArticleBody>
 
-      <ArticleVideo src="/video-demo.mp4" caption="The Barge from HasLab" />
+      <ArticleVideo src="/lovers/valzuji/valzuji_0.mp4" caption="The Barge from HasLab" />
     </article>
   ),
   parameters: {
