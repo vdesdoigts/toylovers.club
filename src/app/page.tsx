@@ -4,7 +4,6 @@ import { generateSEOMetadata } from "@/lib/seo";
 import { ReactLenis } from "lenis/react";
 import { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import rehypePrettyCode from "rehype-pretty-code";
 
 export const metadata: Metadata = generateSEOMetadata({
   title: "Toy Lovers: Toy Photographers Stories",
@@ -34,20 +33,7 @@ export default function Home() {
         <MDXRemote
           source={firstArticle.content}
           components={mdxComponents}
-          options={{
-            mdxOptions: {
-              remarkPlugins: [],
-              rehypePlugins: [
-                [
-                  rehypePrettyCode,
-                  {
-                    theme: "github-dark",
-                    keepBackground: false,
-                  },
-                ],
-              ],
-            },
-          }}
+          options={{ blockJS: false }}
         />
       </article>
     </>
