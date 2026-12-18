@@ -66,7 +66,7 @@ export function NavigationLinks({ articles }: NavigationLinksProps) {
     }
   }
   return (
-    <div className="flex flex-row items-center text-xs font-sans text-white/40 uppercase md:pr-6">
+    <div className="flex flex-row items-center text-xs font-sans text-white/40 md:pr-6">
       {prevHref ? (
         <Link
           href={prevHref}
