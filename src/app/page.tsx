@@ -2,16 +2,19 @@ import { mdxComponents } from "@/components/mdx-components/mdx-components";
 import { getAllArticles } from "@/lib/mdx";
 import { generateSEOMetadata } from "@/lib/seo";
 import { ReactLenis } from "lenis/react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
-export const metadata: Metadata = generateSEOMetadata({
-  title: "Toy Lovers: Toy Photographers Stories",
-  description:
-    "Discover talented toy photographers through interviews, stunning galleries, and behind-the-scenes stories. Explore creative toy photography from artists around the globe.",
-  url: "/",
-  type: "website",
-});
+export function generateMetadata(): Metadata {
+  const latestArticle = getAllArticles()[0];
+
+  return generateSEOMetadata({
+    title: "Toy Lovers: Toy Photographers Stories",
+    description:
+      "Discover talented toy photographers through interviews, stunning galleries, and behind-the-scenes stories. Explore creative toy photography from artists around the globe.",
+    url: latestArticle ? `/interviews/${latestArticle.slug}` : "/",
+  });
+}
 
 export default function Home() {
   const articles = getAllArticles();

@@ -6,7 +6,7 @@ import {
   generateImageGalleryStructuredData,
   generateSEOMetadata,
 } from "@/lib/seo";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
 
@@ -28,37 +28,21 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
 
   if (!article) {
-    return generateSEOMetadata({
-      title: "Article Not Found",
-      description:
-        "The requested toy photographer interview could not be found.",
-      url: `/interviews/${slug}`,
-    });
+    return { title: "Article Not Found" };
   }
 
   const { metadata } = article;
-  const featuredImage = metadata.covers?.[0]?.src || "/og-image.jpg";
-  const imageAlt =
-    metadata.covers?.[0]?.alt || `${metadata.title} - Toy Photography`;
+  const cover = metadata.covers[0];
 
   return generateSEOMetadata({
     title: `${metadata.title} - Toy Photographer Interview`,
     description: metadata.description,
     url: `/interviews/${slug}`,
-    image: featuredImage,
-    imageAlt,
+    image: cover && { url: cover.src, alt: cover.alt },
     type: "article",
     publishedTime: metadata.publishedAt,
     author: metadata.title,
     section: "Toy Photography Interviews",
-    tags: [
-      "toy photography interview",
-      metadata.instagram || "",
-      "creative photography",
-      "action figures",
-      "collectibles",
-      "miniature photography",
-    ].filter(Boolean),
   });
 }
 
