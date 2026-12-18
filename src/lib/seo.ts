@@ -23,6 +23,13 @@ export type SEOImage = {
   height?: number;
 };
 
+const defaultShareImage: SEOImage = {
+  url: "/opengraph-image",
+  alt: "Toy Lovers: Toy Photographers Stories",
+  width: 1200,
+  height: 630,
+};
+
 export type SEOConfig = {
   title: string;
   description: string;
@@ -60,8 +67,7 @@ export function generateSEOMetadata({
       siteName,
       title,
       description,
-      // An `images` key, even undefined, overrides the file-based opengraph-image.
-      ...(image && { images: [image] }),
+      images: [image ?? defaultShareImage],
       ...(publishedTime && { publishedTime }),
       ...(modifiedTime && { modifiedTime }),
       ...(author && { authors: [author] }),
