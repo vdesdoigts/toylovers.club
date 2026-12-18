@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const siteUrl = "https://www.toylovers.club";
 export const siteName = "Toy Lovers";
+export const editorName = "Vincent Desdoigts";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, siteUrl).toString();
@@ -55,6 +56,10 @@ export function generateSEOMetadata({
   author,
   section = "Photography",
 }: SEOConfig): Metadata {
+  const shareTitle = title.includes(siteName)
+    ? title
+    : `${title} | ${siteName}`;
+
 
   return {
     title,
@@ -66,7 +71,7 @@ export function generateSEOMetadata({
       locale: "en_US",
       url: absoluteUrl(url),
       siteName,
-      title,
+      title: shareTitle,
       description,
       images: [image ?? defaultShareImage],
       ...(publishedTime && { publishedTime }),
@@ -78,7 +83,7 @@ export function generateSEOMetadata({
       card: "summary_large_image",
       site: "@toylovers",
       creator: "@toylovers",
-      title,
+      title: shareTitle,
       description,
     },
     alternates: {
@@ -109,9 +114,8 @@ export function generateArticleStructuredData(article: ArticleMetadata) {
     description: article.description,
     image: absoluteUrl(cover ? cover.src : "/opengraph-image"),
     author: {
-      "@type": "Organization",
-      name: siteName,
-      url: siteUrl,
+      "@type": "Person",
+      name: editorName,
     },
     about: {
       "@type": "Person",

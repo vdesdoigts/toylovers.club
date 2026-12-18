@@ -2,6 +2,7 @@ import { mdxComponents } from "@/components/mdx-components/mdx-components";
 import { getAllArticleSlugs, getArticleBySlug } from "@/lib/mdx";
 import { getImageDimensions } from "@/lib/media";
 import {
+  editorName,
   generateArticleStructuredData,
   generateBreadcrumbStructuredData,
   generateImageGalleryStructuredData,
@@ -46,7 +47,7 @@ export async function generateMetadata({
     },
     type: "article",
     publishedTime: metadata.publishedAt,
-    author: metadata.title,
+    author: editorName,
     section: "Toy Photography Interviews",
   });
 }
