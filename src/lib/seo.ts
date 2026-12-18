@@ -34,6 +34,7 @@ export type SEOConfig = {
   title: string;
   description: string;
   url: string;
+  canonicalUrl?: string;
   image?: SEOImage;
   type?: "website" | "article";
   publishedTime?: string;
@@ -46,6 +47,7 @@ export function generateSEOMetadata({
   title,
   description,
   url,
+  canonicalUrl = url,
   image,
   type = "website",
   publishedTime,
@@ -53,7 +55,6 @@ export function generateSEOMetadata({
   author,
   section = "Photography",
 }: SEOConfig): Metadata {
-  const canonical = absoluteUrl(url);
 
   return {
     title,
@@ -63,7 +64,7 @@ export function generateSEOMetadata({
     openGraph: {
       type,
       locale: "en_US",
-      url: canonical,
+      url: absoluteUrl(url),
       siteName,
       title,
       description,
@@ -81,7 +82,7 @@ export function generateSEOMetadata({
       description,
     },
     alternates: {
-      canonical,
+      canonical: absoluteUrl(canonicalUrl),
     },
     robots: {
       index: true,

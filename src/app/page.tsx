@@ -12,7 +12,8 @@ export function generateMetadata(): Metadata {
     title: "Toy Lovers: Toy Photographers Stories",
     description:
       "Discover talented toy photographers through interviews, stunning galleries, and behind-the-scenes stories. Explore creative toy photography from artists around the globe.",
-    url: latestArticle ? `/interviews/${latestArticle.slug}` : "/",
+    url: "/",
+    canonicalUrl: latestArticle && `/interviews/${latestArticle.slug}`,
   });
 }
 
