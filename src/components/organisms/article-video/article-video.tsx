@@ -14,7 +14,7 @@ export function ArticleVideo({ src, caption, className }: ArticleVideoProps) {
       <div className="flex">
         <div className="flex-shrink-0 w-1/6 hidden xl:block" />
         <div className="max-w-4xl">
-          <video controls className="w-full">
+          <video controls preload="metadata" className="w-full">
             <source src={src} type="video/mp4" />
             Your browser does not support the video tag.
           </video>

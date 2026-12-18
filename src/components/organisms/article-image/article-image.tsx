@@ -3,6 +3,7 @@ type ArticleImageProps = {
   caption: string;
   width: number;
   height: number;
+  isPriority?: boolean;
   className?: string;
 };
 
@@ -11,6 +12,7 @@ export function ArticleImage({
   caption,
   width,
   height,
+  isPriority = false,
   className,
 }: ArticleImageProps) {
   return (
@@ -27,7 +29,8 @@ export function ArticleImage({
             alt={caption}
             width={width}
             height={height}
-            loading="lazy"
+            loading={isPriority ? "eager" : "lazy"}
+            fetchPriority={isPriority ? "high" : "auto"}
             decoding="async"
             className="w-full h-auto"
           />

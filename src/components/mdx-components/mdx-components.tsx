@@ -19,10 +19,19 @@ type MediaListProps<C extends typeof ArticleMediasGrid> = Omit<
   images: WithoutDimensions<ComponentProps<C>["images"][number]>[];
 };
 
-async function MeasuredArticleImage(
-  props: WithoutDimensions<ComponentProps<typeof ArticleImage>>
-) {
-  return <ArticleImage {...props} {...(await getImageDimensions(props.src))} />;
+type PriorityProps = { priorityImage?: string };
+
+async function MeasuredArticleImage({
+  priorityImage,
+  ...props
+}: WithoutDimensions<ComponentProps<typeof ArticleImage>> & PriorityProps) {
+  return (
+    <ArticleImage
+      {...props}
+      {...(await getImageDimensions(props.src))}
+      isPriority={props.src === priorityImage}
+    />
+  );
 }
 
 async function MeasuredArticleMediasGrid({
@@ -43,20 +52,25 @@ async function MeasuredArticleMediasShowcase({
 
 async function MeasuredArticleSwiper({
   slides,
+  priorityImage,
   ...props
-}: ComponentProps<typeof ArticleSwiper>) {
+}: ComponentProps<typeof ArticleSwiper> & PriorityProps) {
   const measuredSlides = await Promise.all(
     slides.map(async (slide) =>
       isVideo(slide.image)
         ? slide
-        : { ...slide, ...(await getImageDimensions(slide.image)) }
+        : {
+            ...slide,
+            ...(await getImageDimensions(slide.image)),
+            isPriority: slide.image === priorityImage,
+          }
     )
   );
 
   return <ArticleSwiper {...props} slides={measuredSlides} />;
 }
 
-export const mdxComponents = {
+const staticMdxComponents = {
   // Design system components
   Button,
   Card,
@@ -68,9 +82,7 @@ export const mdxComponents = {
   ArticleMediasShowcase: MeasuredArticleMediasShowcase,
   ArticleBlockquote,
   ArticleBody,
-  ArticleSwiper: MeasuredArticleSwiper,
   ArticleHeader,
-  ArticleImage: MeasuredArticleImage,
 
   // Custom link styling
   a: ({
@@ -109,3 +121,15 @@ export const mdxComponents = {
     </p>
   ),
 };
+
+export function createMdxComponents(priorityImage?: string) {
+  return {
+    ...staticMdxComponents,
+    ArticleSwiper: (props: ComponentProps<typeof ArticleSwiper>) => (
+      <MeasuredArticleSwiper {...props} priorityImage={priorityImage} />
+    ),
+    ArticleImage: (
+      props: WithoutDimensions<ComponentProps<typeof ArticleImage>>
+    ) => <MeasuredArticleImage {...props} priorityImage={priorityImage} />,
+  };
+}

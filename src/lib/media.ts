@@ -28,3 +28,7 @@ export async function withDimensions<T extends { src: string }>(
     }))
   );
 }
+
+export function findFirstImage(content: string): string | undefined {
+  return content.match(/\/lovers\/[^"'\s)]+\.(?:jpe?g|png|webp)/i)?.[0];
+}
