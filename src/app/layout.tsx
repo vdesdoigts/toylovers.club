@@ -1,9 +1,10 @@
 import { LayoutNavigation } from "@/components/organisms/layout-navigation/layout-navigation";
-import { getAllArticles } from "@/lib/mdx";
+import { getArticleSummaries } from "@/lib/mdx";
 import { siteName, siteUrl } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
+import { ViewTransition } from "react";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -84,7 +85,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const articles = getAllArticles();
+  const articles = getArticleSummaries();
 
   return (
     <html lang="en" className="overflow-x-hidden">
@@ -96,9 +97,9 @@ export default function RootLayout({
           }}
         />
         <LayoutNavigation articles={articles} />
-        <main className="min-h-screen pt-12 view-transition-content">
-          {children}
-        </main>
+        <ViewTransition name="main-content">
+          <main className="min-h-screen pt-12">{children}</main>
+        </ViewTransition>
         <Analytics />
       </body>
     </html>

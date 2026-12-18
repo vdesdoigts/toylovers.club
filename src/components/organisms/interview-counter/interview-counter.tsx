@@ -1,37 +1,42 @@
 "use client";
 
-import type { Article } from "@/lib/mdx";
+import type { ArticleSummary } from "@/lib/mdx";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-interface InterviewCounterProps {
-  articles: Article[];
-}
+type InterviewCounterProps = {
+  articles: ArticleSummary[];
+};
 
 export function InterviewCounter({ articles }: InterviewCounterProps) {
   const pathname = usePathname();
 
-  // Extract current article slug from pathname
-  const currentSlug = pathname.startsWith("/interviews/")
-    ? pathname.replace("/interviews/", "")
-    : null;
-
-  // Find current article index (1-based for display)
-  const currentIndex = currentSlug
-    ? articles.findIndex((article) => article.slug === currentSlug) + 1
-    : 1; // Default to 1 for homepage or non-article pages
-
-  // Get the current article (or latest if on homepage)
-  const currentArticle = currentSlug
-    ? articles.find((article) => article.slug === currentSlug)
-    : articles[0];
+  const currentIndex =
+    pathname === "/"
+      ? 0
+      : articles.findIndex(
+          (article) => pathname === `/interviews/${article.slug}`
+        );
+  const currentArticle = articles[currentIndex];
 
   return (
-    <span className="font-sans text-sm truncate">
-      {articles.length + 1 - currentIndex}/{articles.length} interviews{" "}
-      <span className="hidden sm:inline-block">
-        {" — "}
-        {currentArticle?.metadata.title && `${currentArticle.metadata.title}`}
-      </span>
-    </span>
+    <Link
+      href="/interviews"
+      className="font-sans text-sm truncate hover:underline"
+    >
+      {currentArticle
+        ? `${articles.length - currentIndex}/${articles.length}`
+        : articles.length}{" "}
+      interviews
+      {currentArticle && (
+        <>
+          {" "}
+          <span className="hidden sm:inline-block">
+            {" — "}
+            {currentArticle.title}
+          </span>
+        </>
+      )}
+    </Link>
   );
 }
