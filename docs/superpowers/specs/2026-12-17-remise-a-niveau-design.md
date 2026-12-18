@@ -96,6 +96,8 @@ Laissé au constructeur : l'ordre exact des montées de version et l'application
 
 ### Balises et métadonnées
 
+- Adresse de référence du site : `https://www.toylovers.club`. La production redirige le domaine nu vers `www` (constaté au lot 1), alors que le code déclare le domaine nu partout. Le code s'aligne sur ce que le serveur sert, via une constante unique. Décision de Claude, à valider.
+
 - `layout.tsx` ne contient plus de balises écrites à la main dans `<head>` : le canonical forcé vers l'accueil, le viewport et les balises dupliquées disparaissent au profit des exports `metadata` et `viewport`. `<Analytics />` passe dans `<body>`.
 - Canonical de chaque interview : sa propre URL. Canonical de `/interviews` : sa propre URL. Canonical de l'accueil : l'URL de l'interview qu'elle affiche.
 - Les mots-clés `keywords` sont retirés (ignorés par les moteurs).
