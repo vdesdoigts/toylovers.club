@@ -7,6 +7,10 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   ...storybook.configs["flat/recommended"],
+  {
+    // Photos are served as plain <img>: the site does not use Vercel's image optimizer.
+    rules: { "@next/next/no-img-element": "off" },
+  },
   globalIgnores([
     ".next/**",
     "storybook-static/**",
