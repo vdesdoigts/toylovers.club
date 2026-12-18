@@ -16,6 +16,8 @@ interface SlideData {
   description?: string;
   alt: string;
   poster?: string;
+  width?: number;
+  height?: number;
 }
 
 interface ImageSwiperProps {
@@ -163,8 +165,13 @@ export function ImageSwiper({
                   <img
                     src={slide.image}
                     alt={slide.alt || slide.description}
+                    width={slide.width}
+                    height={slide.height}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
                     className="max-h-full w-auto object-contain"
-                    style={{ maxHeight: "50vh" }}
+                    // An explicit height lets a not-yet-loaded slide keep its width, which Swiper needs to position slides.
+                    style={{ maxHeight: "50vh", height: slide.height }}
                   />
                 )}
               </div>

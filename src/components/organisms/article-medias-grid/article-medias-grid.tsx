@@ -1,11 +1,13 @@
-interface ArticleMediasGridProps {
+type ArticleMediasGridProps = {
   images: {
     src: string;
     alt: string;
+    width: number;
+    height: number;
   }[];
   copyright?: string;
   className?: string;
-}
+};
 
 export function ArticleMediasGrid({
   images,
@@ -31,6 +33,10 @@ export function ArticleMediasGrid({
                 <img
                   src={image.src}
                   alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -13,3 +13,18 @@ export async function getImageDimensions(
 
   return metadata.autoOrient;
 }
+
+export function isVideo(src: string): boolean {
+  return /\.(mp4|webm)$/i.test(src);
+}
+
+export async function withDimensions<T extends { src: string }>(
+  images: T[]
+): Promise<Array<T & ImageDimensions>> {
+  return Promise.all(
+    images.map(async (image) => ({
+      ...image,
+      ...(await getImageDimensions(image.src)),
+    }))
+  );
+}

@@ -16,6 +16,3 @@ export { ArticleVideo } from "./organisms/article-video/article-video";
 export { ImageSwiper } from "./organisms/image-swiper/image-swiper";
 export { InterviewCounter } from "./organisms/interview-counter/interview-counter";
 export { NavigationLinks } from "./organisms/navigation-links/navigation-links";
-
-// MDX Components
-export { mdxComponents } from "./mdx-components/mdx-components";

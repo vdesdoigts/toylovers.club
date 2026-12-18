@@ -1,7 +1,6 @@
-import React from "react";
+import { getImageDimensions, isVideo, withDimensions } from "@/lib/media";
+import type { ComponentProps } from "react";
 import { Badge, Button, Card } from "../index";
-
-// Import all organism components
 import { ArticleBlockquote } from "../organisms/article-blockquote/article-blockquote";
 import { ArticleBody } from "../organisms/article-body/article-body";
 import { ArticleHeader } from "../organisms/article-header/article-header";
@@ -11,7 +10,52 @@ import { ArticleMediasShowcase } from "../organisms/article-medias-showcase/arti
 import { ArticleSwiper } from "../organisms/article-swiper/article-swiper";
 import { ArticleVideo } from "../organisms/article-video/article-video";
 
-// Export all components that should be available in MDX
+type WithoutDimensions<T> = Omit<T, "width" | "height">;
+
+type MediaListProps<C extends typeof ArticleMediasGrid> = Omit<
+  ComponentProps<C>,
+  "images"
+> & {
+  images: WithoutDimensions<ComponentProps<C>["images"][number]>[];
+};
+
+async function MeasuredArticleImage(
+  props: WithoutDimensions<ComponentProps<typeof ArticleImage>>
+) {
+  return <ArticleImage {...props} {...(await getImageDimensions(props.src))} />;
+}
+
+async function MeasuredArticleMediasGrid({
+  images,
+  ...props
+}: MediaListProps<typeof ArticleMediasGrid>) {
+  return <ArticleMediasGrid {...props} images={await withDimensions(images)} />;
+}
+
+async function MeasuredArticleMediasShowcase({
+  images,
+  ...props
+}: MediaListProps<typeof ArticleMediasShowcase>) {
+  return (
+    <ArticleMediasShowcase {...props} images={await withDimensions(images)} />
+  );
+}
+
+async function MeasuredArticleSwiper({
+  slides,
+  ...props
+}: ComponentProps<typeof ArticleSwiper>) {
+  const measuredSlides = await Promise.all(
+    slides.map(async (slide) =>
+      isVideo(slide.image)
+        ? slide
+        : { ...slide, ...(await getImageDimensions(slide.image)) }
+    )
+  );
+
+  return <ArticleSwiper {...props} slides={measuredSlides} />;
+}
+
 export const mdxComponents = {
   // Design system components
   Button,
@@ -20,13 +64,13 @@ export const mdxComponents = {
 
   // Organism components for article layouts
   ArticleVideo,
-  ArticleMediasGrid,
-  ArticleMediasShowcase,
+  ArticleMediasGrid: MeasuredArticleMediasGrid,
+  ArticleMediasShowcase: MeasuredArticleMediasShowcase,
   ArticleBlockquote,
   ArticleBody,
-  ArticleSwiper,
+  ArticleSwiper: MeasuredArticleSwiper,
   ArticleHeader,
-  ArticleImage,
+  ArticleImage: MeasuredArticleImage,
 
   // Custom link styling
   a: ({

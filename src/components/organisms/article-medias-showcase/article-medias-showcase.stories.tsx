@@ -34,14 +34,20 @@ type Story = StoryObj<typeof meta>;
 const showcaseImages = [
   {
     src: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=400&fit=crop",
+    width: 600,
+    height: 400,
     alt: "Modern architectural detail with clean lines",
   },
   {
     src: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop",
+    width: 600,
+    height: 400,
     alt: "Contemporary interior design elements",
   },
   {
     src: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=400&fit=crop",
+    width: 600,
+    height: 400,
     alt: "Modern architectural detail with clean lines",
   },
 ];
@@ -68,6 +74,8 @@ export const SingleImage: Story = {
     images: [
       {
         src: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&h=600&fit=crop",
+        width: 800,
+        height: 600,
         alt: "Featured architectural masterpiece",
       },
     ],
