@@ -91,26 +91,26 @@ export function generateSEOMetadata({
   };
 }
 
-export function generateArticleStructuredData(
-  article: ArticleMetadata,
-  content?: string
-) {
+export function generateArticleStructuredData(article: ArticleMetadata) {
   const articleUrl = absoluteUrl(`/interviews/${article.slug}`);
-  const mainImage = article.covers?.[0]?.src
-    ? absoluteUrl(article.covers[0].src)
-    : absoluteUrl("/og-image.jpg");
+  const cover = article.covers?.[0];
 
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    image: mainImage,
+    image: absoluteUrl(cover ? cover.src : "/opengraph-image"),
     author: {
+      "@type": "Organization",
+      name: siteName,
+      url: siteUrl,
+    },
+    about: {
       "@type": "Person",
       name: article.title,
       ...(article.instagram && {
-        sameAs: [`https://instagram.com/${article.instagram}`],
+        sameAs: [`https://www.instagram.com/${article.instagram}`],
       }),
     },
     publisher: {
@@ -119,9 +119,9 @@ export function generateArticleStructuredData(
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/logo.png"),
-        width: 200,
-        height: 200,
+        url: absoluteUrl("/android-chrome-512x512.png"),
+        width: 512,
+        height: 512,
       },
     },
     mainEntityOfPage: {
@@ -139,10 +139,6 @@ export function generateArticleStructuredData(
       "action figures",
       "collectibles",
     ].filter(Boolean),
-    ...(content && {
-      wordCount: content.split(/\s+/).length,
-      articleBody: content.substring(0, 500) + "...",
-    }),
   };
 }
 
