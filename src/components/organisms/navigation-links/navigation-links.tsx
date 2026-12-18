@@ -22,6 +22,9 @@ export function NavigationLinks({ articles }: NavigationLinksProps) {
     ? articles.findIndex((article) => article.slug === currentSlug)
     : -1; // -1 for homepage or non-article pages
 
+  const isShowingAnInterview = pathname === "/" || currentIndex !== -1;
+  if (!isShowingAnInterview) return null;
+
   // Calculate prev/next links
   let prevHref: string | undefined;
   let nextHref: string | undefined;

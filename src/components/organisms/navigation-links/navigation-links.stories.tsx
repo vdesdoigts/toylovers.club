@@ -95,3 +95,12 @@ export const EmptyArticles: Story = {
     ),
   ],
 };
+
+export const HiddenOnInterviewsIndex: Story = {
+  args: {
+    articles: mockArticles,
+  },
+  parameters: {
+    nextjs: { navigation: { pathname: "/interviews" } },
+  },
+};
