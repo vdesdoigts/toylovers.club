@@ -6,8 +6,9 @@ export type ImageDimensions = { width: number; height: number };
 export async function getImageDimensions(
   src: string
 ): Promise<ImageDimensions> {
+  // Without the ignore hint, the file tracer bundles all of public/ into every route calling this.
   const metadata = await sharp(
-    path.join(process.cwd(), "public", src)
+    path.join(/* turbopackIgnore: true */ process.cwd(), "public", src)
   ).metadata();
 
   return metadata.autoOrient;

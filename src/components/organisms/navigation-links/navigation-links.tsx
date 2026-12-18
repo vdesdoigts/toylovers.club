@@ -67,6 +67,7 @@ export function NavigationLinks({ articles }: NavigationLinksProps) {
       {prevHref ? (
         <Link
           href={prevHref}
+          aria-label="Previous interview"
           className="group flex flex-row items-center gap-1 border-r border-[#212128] px-4 hover:text-white transition-colors duration-300 cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5 text-white group-hover:-translate-x-1 transition-transform duration-300" />
@@ -82,6 +83,7 @@ export function NavigationLinks({ articles }: NavigationLinksProps) {
       {nextHref ? (
         <Link
           href={nextHref}
+          aria-label="Next interview"
           className="group flex flex-row items-center gap-1 px-4 py-2 hover:text-white transition-colors duration-300 cursor-pointer"
         >
           <span className="whitespace-nowrap hidden md:inline">Next</span>

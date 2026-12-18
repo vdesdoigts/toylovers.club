@@ -20,6 +20,7 @@
     "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
     "swiper": "^14.5.0"
   },
   "devDependencies": {
@@ -39,7 +40,6 @@
     "eslint-config-next": "^16.5.3",
     "eslint-plugin-storybook": "^11.0.7",
     "playwright": "^1.66.0",
-    "sharp": "^0.35.6",
     "storybook": "^11.0.7",
     "tailwindcss": "^4.3.5",
     "typescript": "<6.1",
