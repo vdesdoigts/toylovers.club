@@ -1,42 +1,11 @@
-import type { Article } from "@/lib/mdx";
+import type { ArticleSummary } from "@/lib/mdx";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { NavigationLinks } from "./navigation-links";
 
-// Mock articles data for stories
-const mockArticles: Article[] = [
-  {
-    slug: "photography-spotlight",
-    metadata: {
-      title: "Photography Spotlight: Action Figures",
-      instagram: "@photographer1",
-      description: "Amazing action figure photography",
-      publishedAt: "2024-01-15",
-      covers: [],
-    },
-    content: "",
-  },
-  {
-    slug: "behind-the-scenes",
-    metadata: {
-      title: "Behind the Scenes: Creative Process",
-      instagram: "@photographer2",
-      description: "The creative process behind great shots",
-      publishedAt: "2024-01-10",
-      covers: [],
-    },
-    content: "",
-  },
-  {
-    slug: "lighting-techniques",
-    metadata: {
-      title: "Mastering Lighting Techniques",
-      instagram: "@photographer3",
-      description: "Professional lighting for toy photography",
-      publishedAt: "2024-01-05",
-      covers: [],
-    },
-    content: "",
-  },
+const mockArticles: ArticleSummary[] = [
+  { slug: "photography-spotlight", title: "Photography Spotlight: Action Figures" },
+  { slug: "behind-the-scenes", title: "Behind the Scenes: Creative Process" },
+  { slug: "lighting-techniques", title: "Mastering Lighting Techniques" },
 ];
 
 const meta: Meta<typeof NavigationLinks> = {
@@ -125,4 +94,13 @@ export const EmptyArticles: Story = {
       </div>
     ),
   ],
+};
+
+export const HiddenOnInterviewsIndex: Story = {
+  args: {
+    articles: mockArticles,
+  },
+  parameters: {
+    nextjs: { navigation: { pathname: "/interviews" } },
+  },
 };
