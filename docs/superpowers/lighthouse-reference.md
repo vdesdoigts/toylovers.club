@@ -42,7 +42,7 @@ Relevé du 2026-12-18 en local (`next start`), Lighthouse mobile, médiane de tr
 
 Le seuil de 2,5 s n'est pas atteint en local sur `/` ni sur `/interviews`. Dans les deux cas l'élément LCP est une photo d'environ 150 Ko servie en 1080 à 1440 px de large ; la rendre prioritaire n'a pas changé la mesure. Le gain restant passe par des variantes plus petites des photos, écartées pour ce lot.
 
-Ce qu'un téléphone (390 × 844) télécharge au premier affichage, sans défilement, local contre production :
+Ce qu'un téléphone (390 × 844) télécharge au premier affichage, sans défilement, local contre production : La production est encore à l'état d'avant le lot 2 : la baisse du HTML vient du lot 2, celle des images et des polices du lot 3.
 
 | Page | Images | Polices | HTML |
 |---|---|---|---|
