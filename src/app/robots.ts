@@ -1,3 +1,4 @@
+import { absoluteUrl } from "@/lib/seo";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,7 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/admin/", "/*.json$", "/private/"],
       },
       {
         userAgent: "GPTBot",
@@ -25,7 +25,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
     ],
-    sitemap: "https://toylovers.club/sitemap.xml",
-    host: "https://toylovers.club",
+    sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

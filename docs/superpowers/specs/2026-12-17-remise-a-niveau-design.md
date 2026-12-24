@@ -96,6 +96,8 @@ Laissé au constructeur : l'ordre exact des montées de version et l'application
 
 ### Balises et métadonnées
 
+- Adresse de référence du site : `https://www.toylovers.club`. La production redirige le domaine nu vers `www` (constaté au lot 1), alors que le code déclare le domaine nu partout. Le code s'aligne sur ce que le serveur sert, via une constante unique. Décision de Claude, à valider.
+
 - `layout.tsx` ne contient plus de balises écrites à la main dans `<head>` : le canonical forcé vers l'accueil, le viewport et les balises dupliquées disparaissent au profit des exports `metadata` et `viewport`. `<Analytics />` passe dans `<body>`.
 - Canonical de chaque interview : sa propre URL. Canonical de `/interviews` : sa propre URL. Canonical de l'accueil : l'URL de l'interview qu'elle affiche.
 - Les mots-clés `keywords` sont retirés (ignorés par les moteurs).
@@ -134,7 +136,7 @@ Laissé au constructeur : l'ordre exact des montées de version et l'application
 
 ### Données structurées
 
-- `Article` : l'auteur est l'organisation Toy Lovers, le photographe interviewé figure dans `about` en tant que `Person` avec son compte Instagram. Le logo de l'éditeur pointe vers une icône existante. L'extrait `articleBody` tronqué est retiré.
+- `Article` : l'auteur est Vincent Desdoigts (choix de Vincent ; l'éditeur reste Toy Lovers), le photographe interviewé figure dans `about` en tant que `Person` avec son compte Instagram. Le logo de l'éditeur pointe vers une icône existante. L'extrait `articleBody` tronqué est retiré.
 - `BreadcrumbList` : inchangé, il devient valide puisque `/interviews` existe.
 - `ImageGallery` et `Organization` : inchangés.
 
@@ -180,7 +182,6 @@ Vérification : build et Storybook passent toujours ; aucune référence cassée
 - Canonical de l'accueil vers la dernière interview, et accueil retirée du sitemap (conséquence directe de l'option B).
 - Compteur de la barre transformé en lien vers `/interviews`.
 - Image de partage par défaut générée par le code plutôt que fournie.
-- Auteur des données structurées : Toy Lovers, et non le photographe.
 - Retrait des mots-clés et de la vérification Google factice.
 - Suppression de `video-demo.mp4`, de `backup-images/`, de `docs/prd.md` et des quatre composants inutilisés.
 - Seuils Lighthouse de l'objectif 6 (seuils « bons » des Core Web Vitals).

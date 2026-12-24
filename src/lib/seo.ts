@@ -1,96 +1,93 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
-export interface ArticleMetadata {
+export const siteUrl = "https://www.toylovers.club";
+export const siteName = "Toy Lovers";
+export const editorName = "Vincent Desdoigts";
+
+export function absoluteUrl(path: string): string {
+  return new URL(path, siteUrl).toString();
+}
+
+export type ArticleMetadata = {
   title: string;
   description: string;
   publishedAt: string;
   slug: string;
   instagram?: string;
   covers?: Array<{ src: string; alt: string }>;
-}
+};
 
-export interface SEOConfig {
+export type SEOImage = {
+  url: string;
+  alt: string;
+  width?: number;
+  height?: number;
+};
+
+const defaultShareImage: SEOImage = {
+  url: "/opengraph-image",
+  alt: "Toy Lovers: Toy Photographers Stories",
+  width: 1200,
+  height: 630,
+};
+
+export type SEOConfig = {
   title: string;
   description: string;
-  url?: string;
-  image?: string;
-  imageAlt?: string;
+  url: string;
+  canonicalUrl?: string;
+  image?: SEOImage;
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
   author?: string;
   section?: string;
-  tags?: string[];
-}
+};
 
-/**
- * Generate comprehensive metadata for pages
- */
-export function generateSEOMetadata(config: SEOConfig): Metadata {
-  const {
-    title,
-    description,
-    url,
-    image = "/og-image.jpg",
-    imageAlt = "Toy Lovers - Showcasing Toy Photography Artists",
-    type = "website",
-    publishedTime,
-    modifiedTime,
-    author,
-    section = "Photography",
-    tags = [],
-  } = config;
+export function generateSEOMetadata({
+  title,
+  description,
+  url,
+  canonicalUrl = url,
+  image,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  author,
+  section = "Photography",
+}: SEOConfig): Metadata {
+  const shareTitle = title.includes(siteName)
+    ? title
+    : `${title} | ${siteName}`;
 
-  const fullUrl = url
-    ? `https://toylovers.club${url}`
-    : "https://toylovers.club";
 
   return {
     title,
     description,
-    keywords: [
-      "toy photography",
-      "toy photographers",
-      "creative photography",
-      "action figure photography",
-      "collectibles photography",
-      "miniature photography",
-      ...tags,
-    ],
-    authors: author ? [{ name: author }] : [{ name: "Toy Lovers" }],
+    authors: [{ name: author ?? siteName }],
     category: section,
     openGraph: {
       type,
       locale: "en_US",
-      url: fullUrl,
-      siteName: "Toy Lovers",
-      title,
+      url: absoluteUrl(url),
+      siteName,
+      title: shareTitle,
       description,
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: imageAlt,
-          type: "image/jpeg",
-        },
-      ],
+      images: [image ?? defaultShareImage],
       ...(publishedTime && { publishedTime }),
       ...(modifiedTime && { modifiedTime }),
       ...(author && { authors: [author] }),
       ...(section && { section }),
-      ...(tags.length > 0 && { tags }),
     },
     twitter: {
       card: "summary_large_image",
       site: "@toylovers",
       creator: "@toylovers",
-      title,
+      title: shareTitle,
       description,
-      images: [image],
     },
     alternates: {
-      canonical: fullUrl,
+      canonical: absoluteUrl(canonicalUrl),
     },
     robots: {
       index: true,
@@ -106,40 +103,36 @@ export function generateSEOMetadata(config: SEOConfig): Metadata {
   };
 }
 
-/**
- * Generate article structured data for JSON-LD
- */
-export function generateArticleStructuredData(
-  article: ArticleMetadata,
-  content?: string
-) {
-  const articleUrl = `https://toylovers.club/interviews/${article.slug}`;
-  const mainImage = article.covers?.[0]?.src
-    ? `https://toylovers.club${article.covers[0].src}`
-    : "https://toylovers.club/og-image.jpg";
+export function generateArticleStructuredData(article: ArticleMetadata) {
+  const articleUrl = absoluteUrl(`/interviews/${article.slug}`);
+  const cover = article.covers?.[0];
 
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    image: mainImage,
+    image: absoluteUrl(cover ? cover.src : "/opengraph-image"),
     author: {
       "@type": "Person",
-      name: article.title, // The photographer's name
+      name: editorName,
+    },
+    about: {
+      "@type": "Person",
+      name: article.title,
       ...(article.instagram && {
-        sameAs: [`https://instagram.com/${article.instagram}`],
+        sameAs: [`https://www.instagram.com/${article.instagram}`],
       }),
     },
     publisher: {
       "@type": "Organization",
-      name: "Toy Lovers",
-      url: "https://toylovers.club",
+      name: siteName,
+      url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: "https://toylovers.club/logo.png",
-        width: 200,
-        height: 200,
+        url: absoluteUrl("/android-chrome-512x512.png"),
+        width: 512,
+        height: 512,
       },
     },
     mainEntityOfPage: {
@@ -157,16 +150,9 @@ export function generateArticleStructuredData(
       "action figures",
       "collectibles",
     ].filter(Boolean),
-    ...(content && {
-      wordCount: content.split(/\s+/).length,
-      articleBody: content.substring(0, 500) + "...",
-    }),
   };
 }
 
-/**
- * Generate breadcrumb structured data
- */
 export function generateBreadcrumbStructuredData(
   breadcrumbs: Array<{ name: string; url: string }>
 ) {
@@ -177,14 +163,11 @@ export function generateBreadcrumbStructuredData(
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `https://toylovers.club${item.url}`,
+      item: absoluteUrl(item.url),
     })),
   };
 }
 
-/**
- * Generate image gallery structured data for article covers
- */
 export function generateImageGalleryStructuredData(
   covers: Array<{ src: string; alt: string }>,
   title: string
@@ -198,44 +181,9 @@ export function generateImageGalleryStructuredData(
     description: `Photography gallery featuring work by ${title}`,
     image: covers.map((cover) => ({
       "@type": "ImageObject",
-      url: `https://toylovers.club${cover.src}`,
+      url: absoluteUrl(cover.src),
       description: cover.alt,
       caption: cover.alt,
     })),
-  };
-}
-
-/**
- * Extract dominant colors from image for theme-color meta tag
- */
-export function getThemeColorForImage(imagePath: string): string {
-  // This is a placeholder - in a real implementation, you might want to:
-  // 1. Use a service like Vibrant.js to extract colors
-  // 2. Pre-compute colors at build time
-  // 3. Store them in the article metadata
-
-  // For now, return a sensible default
-  return "#ffffff";
-}
-
-/**
- * Generate social media sharing URLs
- */
-export function generateSocialSharingUrls(
-  url: string,
-  title: string,
-  description: string
-) {
-  const encodedUrl = encodeURIComponent(url);
-  const encodedTitle = encodeURIComponent(title);
-  const encodedDescription = encodeURIComponent(description);
-
-  return {
-    twitter: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}&via=toylovers`,
-    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    pinterest: `https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedTitle}`,
-    reddit: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
-    email: `mailto:?subject=${encodedTitle}&body=${encodedDescription}%20${encodedUrl}`,
   };
 }

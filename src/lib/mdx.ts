@@ -79,51 +79,11 @@ export function getAllArticles(): Article[] {
   return articles;
 }
 
-export function getNextArticle(currentSlug: string): Article | null {
-  const articles = getAllArticles();
-  const currentIndex = articles.findIndex(
-    (article) => article.slug === currentSlug
-  );
+export type ArticleSummary = { slug: string; title: string };
 
-  if (currentIndex === -1 || currentIndex === articles.length - 1) {
-    return null; // Article not found or is the last article
-  }
-
-  return articles[currentIndex + 1];
-}
-
-export function getPreviousArticle(currentSlug: string): Article | null {
-  const articles = getAllArticles();
-  const currentIndex = articles.findIndex(
-    (article) => article.slug === currentSlug
-  );
-
-  if (currentIndex === -1 || currentIndex === 0) {
-    return null; // Article not found or is the first article
-  }
-
-  return articles[currentIndex - 1];
-}
-
-export function getNavigationInfo(currentSlug?: string): {
-  prevArticle: Article | null;
-  nextArticle: Article | null;
-  isHomepage: boolean;
-} {
-  const articles = getAllArticles();
-
-  // Handle homepage case (no slug provided or is first article)
-  if (!currentSlug || currentSlug === articles[0]?.slug) {
-    return {
-      prevArticle: articles[articles.length - 1] || null, // Last article
-      nextArticle: articles[1] || null, // Second article
-      isHomepage: true,
-    };
-  }
-
-  return {
-    prevArticle: getPreviousArticle(currentSlug),
-    nextArticle: getNextArticle(currentSlug),
-    isHomepage: false,
-  };
+export function getArticleSummaries(): ArticleSummary[] {
+  return getAllArticles().map(({ slug, metadata }) => ({
+    slug,
+    title: metadata.title,
+  }));
 }

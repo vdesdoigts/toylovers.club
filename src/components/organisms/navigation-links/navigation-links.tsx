@@ -1,17 +1,16 @@
 "use client";
 
-import type { Article } from "@/lib/mdx";
-import { useViewTransitions } from "@/lib/use-view-transitions";
+import type { ArticleSummary } from "@/lib/mdx";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-interface NavigationLinksProps {
-  articles: Article[];
-}
+type NavigationLinksProps = {
+  articles: ArticleSummary[];
+};
 
 export function NavigationLinks({ articles }: NavigationLinksProps) {
   const pathname = usePathname();
-  const { transitionTo, preloadRoute } = useViewTransitions();
 
   // Extract current article slug from pathname
   const currentSlug = pathname.startsWith("/interviews/")
@@ -22,6 +21,9 @@ export function NavigationLinks({ articles }: NavigationLinksProps) {
   const currentIndex = currentSlug
     ? articles.findIndex((article) => article.slug === currentSlug)
     : -1; // -1 for homepage or non-article pages
+
+  const isShowingAnInterview = pathname === "/" || currentIndex !== -1;
+  if (!isShowingAnInterview) return null;
 
   // Calculate prev/next links
   let prevHref: string | undefined;
@@ -64,16 +66,16 @@ export function NavigationLinks({ articles }: NavigationLinksProps) {
     }
   }
   return (
-    <div className="flex flex-row items-center text-xs font-sans text-white/40 uppercase md:pr-6">
+    <div className="flex flex-row items-center text-xs font-sans text-white/40 md:pr-6">
       {prevHref ? (
-        <button
-          onClick={() => transitionTo(prevHref)}
-          onMouseEnter={() => preloadRoute(prevHref)}
+        <Link
+          href={prevHref}
+          aria-label="Previous interview"
           className="group flex flex-row items-center gap-1 border-r border-[#212128] px-4 hover:text-white transition-colors duration-300 cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5 text-white group-hover:-translate-x-1 transition-transform duration-300" />
           <span className="whitespace-nowrap hidden md:inline">Prev</span>
-        </button>
+        </Link>
       ) : (
         <div className="flex flex-row items-center gap-1 border-r border-[#212128] px-4 opacity-30">
           <ChevronLeft className="w-5 h-5 text-white" />
@@ -82,14 +84,14 @@ export function NavigationLinks({ articles }: NavigationLinksProps) {
       )}
 
       {nextHref ? (
-        <button
-          onClick={() => transitionTo(nextHref)}
-          onMouseEnter={() => preloadRoute(nextHref)}
+        <Link
+          href={nextHref}
+          aria-label="Next interview"
           className="group flex flex-row items-center gap-1 px-4 py-2 hover:text-white transition-colors duration-300 cursor-pointer"
         >
           <span className="whitespace-nowrap hidden md:inline">Next</span>
           <ChevronRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform duration-300" />
-        </button>
+        </Link>
       ) : (
         <div className="flex flex-row items-center gap-1 px-4 py-2 opacity-30">
           <span className="whitespace-nowrap hidden md:inline">Next</span>

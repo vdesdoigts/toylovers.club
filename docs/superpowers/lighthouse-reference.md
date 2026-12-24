@@ -17,3 +17,15 @@ Les deux adresses redirigent vers `https://www.toylovers.club`, alors que les ca
 | `npm run lint` | passe, avec des avertissements |
 | `npm run build-storybook` | passe |
 | `npx vitest run` | 83 tests passent, 4 échouent (les quatre stories de `navigation-links`) |
+
+## Après le lot 2 (SEO)
+
+Relevé du 2026-12-18 en local (`next start`), Lighthouse mobile, catégorie SEO uniquement.
+
+| Page | SEO | Vérifications en échec |
+|---|---|---|
+| `/` | 100 | aucune |
+| `/interviews` | 100 | aucune |
+| `/interviews/valzuji` | 100 | aucune |
+
+Poids du HTML de `/interviews/valzuji` : 173 Ko avant, 61 Ko après (le contenu des autres interviews n'est plus envoyé à la barre de navigation).

@@ -1,18 +1,20 @@
 import { mdxComponents } from "@/components/mdx-components/mdx-components";
 import { getAllArticleSlugs, getArticleBySlug } from "@/lib/mdx";
+import { getImageDimensions } from "@/lib/media";
 import {
+  editorName,
   generateArticleStructuredData,
   generateBreadcrumbStructuredData,
   generateImageGalleryStructuredData,
   generateSEOMetadata,
 } from "@/lib/seo";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
 
-interface ArticlePageProps {
+type ArticlePageProps = {
   params: Promise<{ slug: string }>;
-}
+};
 
 export async function generateStaticParams() {
   const slugs = getAllArticleSlugs();
@@ -28,37 +30,25 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
 
   if (!article) {
-    return generateSEOMetadata({
-      title: "Article Not Found",
-      description:
-        "The requested toy photographer interview could not be found.",
-      url: `/interviews/${slug}`,
-    });
+    return { title: "Article Not Found" };
   }
 
   const { metadata } = article;
-  const featuredImage = metadata.covers?.[0]?.src || "/og-image.jpg";
-  const imageAlt =
-    metadata.covers?.[0]?.alt || `${metadata.title} - Toy Photography`;
+  const cover = metadata.covers[0];
 
   return generateSEOMetadata({
     title: `${metadata.title} - Toy Photographer Interview`,
     description: metadata.description,
     url: `/interviews/${slug}`,
-    image: featuredImage,
-    imageAlt,
+    image: cover && {
+      url: cover.src,
+      alt: cover.alt,
+      ...(await getImageDimensions(cover.src)),
+    },
     type: "article",
     publishedTime: metadata.publishedAt,
-    author: metadata.title,
+    author: editorName,
     section: "Toy Photography Interviews",
-    tags: [
-      "toy photography interview",
-      metadata.instagram || "",
-      "creative photography",
-      "action figures",
-      "collectibles",
-      "miniature photography",
-    ].filter(Boolean),
   });
 }
 
@@ -72,34 +62,27 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const { metadata, content } = article;
 
-  // Generate structured data for the article
-  const articleStructuredData = generateArticleStructuredData(
-    {
-      title: metadata.title,
-      description: metadata.description,
-      publishedAt: metadata.publishedAt,
-      slug,
-      instagram: metadata.instagram,
-      covers: metadata.covers,
-    },
-    content
-  );
+  const articleStructuredData = generateArticleStructuredData({
+    title: metadata.title,
+    description: metadata.description,
+    publishedAt: metadata.publishedAt,
+    slug,
+    instagram: metadata.instagram,
+    covers: metadata.covers,
+  });
 
-  // Generate breadcrumb structured data
   const breadcrumbData = generateBreadcrumbStructuredData([
     { name: "Home", url: "/" },
     { name: "Interviews", url: "/interviews" },
     { name: metadata.title, url: `/interviews/${slug}` },
   ]);
 
-  // Generate image gallery structured data if covers exist
   const imageGalleryData = metadata.covers
     ? generateImageGalleryStructuredData(metadata.covers, metadata.title)
     : null;
 
   return (
     <>
-      {/* Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -117,7 +100,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         />
       )}
 
-      {/* Article Content */}
       <article className="c-article min-h-screen bg-white py-12">
         <MDXRemote
           source={content}
@@ -126,7 +108,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         />
       </article>
 
-      {/* Article Footer */}
       <footer className=" w-full xl:max-w-6xl 2xl:max-w-7xl mx-auto mt-12 lg:mt-15 px-4 sm:px-8 xl:px-4">
         <div className="flex">
           <div className="flex-shrink-0 w-1/6 hidden xl:block" />
@@ -138,20 +119,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 month: "long",
                 day: "numeric",
               })}
-              {/* {metadata.instagram && (
-                <>
-                  {" "}
-                  by{" "}
-                  <a
-                    href={`https://instagram.com/${metadata.instagram}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-700 font-medium"
-                  >
-                    @{metadata.instagram}
-                  </a>
-                </>
-              )} */}
             </div>
           </div>
         </div>
