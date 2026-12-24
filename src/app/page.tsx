@@ -1,5 +1,6 @@
-import { mdxComponents } from "@/components/mdx-components/mdx-components";
+import { createMdxComponents } from "@/components/mdx-components/mdx-components";
 import { getAllArticles } from "@/lib/mdx";
+import { findFirstImage } from "@/lib/media";
 import { generateSEOMetadata } from "@/lib/seo";
 import { ReactLenis } from "lenis/react";
 import type { Metadata } from "next";
@@ -36,7 +37,7 @@ export default function Home() {
       <article className="c-article bg-white py-12">
         <MDXRemote
           source={firstArticle.content}
-          components={mdxComponents}
+          components={createMdxComponents(findFirstImage(firstArticle.content))}
           options={{ blockJS: false }}
         />
       </article>

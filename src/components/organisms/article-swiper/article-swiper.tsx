@@ -1,18 +1,11 @@
-import { ImageSwiper } from "@/components";
+import { ImageSwiper } from "@/components/organisms/image-swiper/image-swiper";
+import type { ComponentProps } from "react";
 
-interface Slide {
-  id: string;
-  image: string;
-  title: string;
-  description: string;
-  alt: string;
-}
-
-interface ArticleSwiperProps {
-  slides: Slide[];
+type ArticleSwiperProps = {
+  slides: ComponentProps<typeof ImageSwiper>["slides"];
   className?: string;
   copyright?: string;
-}
+};
 
 export function ArticleSwiper({
   slides,

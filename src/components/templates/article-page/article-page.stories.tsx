@@ -70,14 +70,20 @@ const sampleSlides = [
 const showcaseImages = [
   {
     src: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=800&fit=crop",
+    width: 600,
+    height: 800,
     alt: "Photography equipment setup 1",
   },
   {
     src: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=800&fit=crop",
+    width: 600,
+    height: 800,
     alt: "Photography equipment setup 2",
   },
   {
     src: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=800&fit=crop",
+    width: 600,
+    height: 800,
     alt: "Photography equipment setup 3",
   },
 ];
@@ -85,26 +91,38 @@ const showcaseImages = [
 const gridImages = [
   {
     src: "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=300&h=200&fit=crop",
+    width: 300,
+    height: 200,
     alt: "Behind the scenes setup 1",
   },
   {
     src: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=300&h=200&fit=crop",
+    width: 300,
+    height: 200,
     alt: "Behind the scenes setup 2",
   },
   {
     src: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=300&h=200&fit=crop",
+    width: 300,
+    height: 200,
     alt: "Behind the scenes setup 3",
   },
   {
     src: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=300&h=200&fit=crop",
+    width: 300,
+    height: 200,
     alt: "Behind the scenes setup 4",
   },
   {
     src: "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=300&h=200&fit=crop",
+    width: 300,
+    height: 200,
     alt: "Behind the scenes setup 5",
   },
   {
     src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=300&h=200&fit=crop",
+    width: 300,
+    height: 200,
     alt: "Behind the scenes setup 6",
   },
 ];

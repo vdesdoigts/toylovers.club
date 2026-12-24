@@ -1,11 +1,13 @@
-interface ArticleMediasShowcaseProps {
+type ArticleMediasShowcaseProps = {
   images: {
     src: string;
     alt: string;
+    width: number;
+    height: number;
   }[];
   copyright?: string;
   className?: string;
-}
+};
 
 export function ArticleMediasShowcase({
   images,
@@ -22,7 +24,15 @@ export function ArticleMediasShowcase({
         <div className="flex max-w-2xl xl:max-w-3xl  flex-row gap-4">
           {images.map((image, index) => (
             <div className="w-2/6" key={index}>
-              <img src={image.src} alt={image.alt} className="w-full" />
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto"
+              />
             </div>
           ))}
         </div>

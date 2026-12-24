@@ -1,6 +1,6 @@
-import { mdxComponents } from "@/components/mdx-components/mdx-components";
+import { createMdxComponents } from "@/components/mdx-components/mdx-components";
 import { getAllArticleSlugs, getArticleBySlug } from "@/lib/mdx";
-import { getImageDimensions } from "@/lib/media";
+import { findFirstImage, getImageDimensions } from "@/lib/media";
 import {
   editorName,
   generateArticleStructuredData,
@@ -103,7 +103,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <article className="c-article min-h-screen bg-white py-12">
         <MDXRemote
           source={content}
-          components={mdxComponents}
+          components={createMdxComponents(findFirstImage(content))}
           options={{ blockJS: false }}
         />
       </article>
