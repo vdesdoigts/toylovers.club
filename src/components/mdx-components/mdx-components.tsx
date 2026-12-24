@@ -1,4 +1,5 @@
-import { getImageDimensions, isVideo, withDimensions } from "@/lib/media";
+import { getImageDimensions, withDimensions } from "@/lib/image-dimensions";
+import { isVideo } from "@/lib/media";
 import type { ComponentProps } from "react";
 import { Badge, Button, Card } from "../index";
 import { ArticleBlockquote } from "../organisms/article-blockquote/article-blockquote";
@@ -10,21 +11,30 @@ import { ArticleMediasShowcase } from "../organisms/article-medias-showcase/arti
 import { ArticleSwiper } from "../organisms/article-swiper/article-swiper";
 import { ArticleVideo } from "../organisms/article-video/article-video";
 
-type WithoutDimensions<T> = Omit<T, "width" | "height">;
-
-type MediaListProps<C extends typeof ArticleMediasGrid> = Omit<
-  ComponentProps<C>,
-  "images"
-> & {
-  images: WithoutDimensions<ComponentProps<C>["images"][number]>[];
-};
-
 type PriorityProps = { priorityImage?: string };
+
+type UnmeasuredImage = { src: string; alt: string };
+
+type MediaListProps = {
+  images: UnmeasuredImage[];
+  copyright?: string;
+  className?: string;
+} & PriorityProps;
+
+async function measureImages(images: UnmeasuredImage[], priorityImage?: string) {
+  const measuredImages = await withDimensions(images);
+
+  return measuredImages.map((image) => ({
+    ...image,
+    isPriority: image.src === priorityImage,
+  }));
+}
 
 async function MeasuredArticleImage({
   priorityImage,
   ...props
-}: WithoutDimensions<ComponentProps<typeof ArticleImage>> & PriorityProps) {
+}: Omit<ComponentProps<typeof ArticleImage>, "width" | "height"> &
+  PriorityProps) {
   return (
     <ArticleImage
       {...props}
@@ -36,17 +46,27 @@ async function MeasuredArticleImage({
 
 async function MeasuredArticleMediasGrid({
   images,
+  priorityImage,
   ...props
-}: MediaListProps<typeof ArticleMediasGrid>) {
-  return <ArticleMediasGrid {...props} images={await withDimensions(images)} />;
+}: MediaListProps) {
+  return (
+    <ArticleMediasGrid
+      {...props}
+      images={await measureImages(images, priorityImage)}
+    />
+  );
 }
 
 async function MeasuredArticleMediasShowcase({
   images,
+  priorityImage,
   ...props
-}: MediaListProps<typeof ArticleMediasShowcase>) {
+}: MediaListProps) {
   return (
-    <ArticleMediasShowcase {...props} images={await withDimensions(images)} />
+    <ArticleMediasShowcase
+      {...props}
+      images={await measureImages(images, priorityImage)}
+    />
   );
 }
 
@@ -78,8 +98,6 @@ const staticMdxComponents = {
 
   // Organism components for article layouts
   ArticleVideo,
-  ArticleMediasGrid: MeasuredArticleMediasGrid,
-  ArticleMediasShowcase: MeasuredArticleMediasShowcase,
   ArticleBlockquote,
   ArticleBody,
   ArticleHeader,
@@ -129,7 +147,13 @@ export function createMdxComponents(priorityImage?: string) {
       <MeasuredArticleSwiper {...props} priorityImage={priorityImage} />
     ),
     ArticleImage: (
-      props: WithoutDimensions<ComponentProps<typeof ArticleImage>>
+      props: Omit<ComponentProps<typeof ArticleImage>, "width" | "height">
     ) => <MeasuredArticleImage {...props} priorityImage={priorityImage} />,
+    ArticleMediasGrid: (props: MediaListProps) => (
+      <MeasuredArticleMediasGrid {...props} priorityImage={priorityImage} />
+    ),
+    ArticleMediasShowcase: (props: MediaListProps) => (
+      <MeasuredArticleMediasShowcase {...props} priorityImage={priorityImage} />
+    ),
   };
 }

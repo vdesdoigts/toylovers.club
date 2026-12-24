@@ -1,6 +1,7 @@
 import { createMdxComponents } from "@/components/mdx-components/mdx-components";
 import { getAllArticleSlugs, getArticleBySlug } from "@/lib/mdx";
-import { findFirstImage, getImageDimensions } from "@/lib/media";
+import { getImageDimensions } from "@/lib/image-dimensions";
+import { findFirstImage } from "@/lib/media";
 import {
   editorName,
   generateArticleStructuredData,

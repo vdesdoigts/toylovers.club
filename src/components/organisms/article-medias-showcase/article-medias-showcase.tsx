@@ -4,6 +4,7 @@ type ArticleMediasShowcaseProps = {
     alt: string;
     width: number;
     height: number;
+    isPriority?: boolean;
   }[];
   copyright?: string;
   className?: string;
@@ -29,7 +30,8 @@ export function ArticleMediasShowcase({
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
-                loading="lazy"
+                loading={image.isPriority ? "eager" : "lazy"}
+                fetchPriority={image.isPriority ? "high" : "auto"}
                 decoding="async"
                 className="w-full h-auto"
               />
